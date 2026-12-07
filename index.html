@@ -56,6 +56,8 @@
         "image": "https://atar.lahavbarak.com/og.jpg",
         "founder": { "@id": "https://atar.lahavbarak.com/#lahav" },
         "areaServed": { "@type": "Country", "name": "ישראל" },
+        "priceRange": "החל מ־1,500 ₪",
+        "offers": { "@type": "Offer", "priceCurrency": "ILS", "priceSpecification": { "@type": "PriceSpecification", "minPrice": 1500, "priceCurrency": "ILS" }, "description": "בניית אתר לעסק, תשלום חד-פעמי" },
         "inLanguage": "he",
         "serviceType": ["בניית אתרים לעסקים", "שדרוג אתר קיים", "הדרכה לניהול אתר"],
         "potentialAction": { "@type": "ReserveAction", "target": "https://calendly.com/lahavbarak430/30min", "name": "שיחת היכרות בחינם" }
@@ -63,6 +65,7 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          { "@type": "Question", "name": "כמה זה עולה?", "acceptedAnswer": { "@type": "Answer", "text": "החל מ־1,500 ₪, בתשלום אחד – כולל הבנייה וההדרכה. המחיר המדויק תלוי במה שהאתר צריך, ואתם יודעים אותו מראש, לפני שמתחילים. אין תשלום חודשי." } },
           { "@type": "Question", "name": "מחשבים זה ממש לא הצד החזק שלי. זה באמת מתאים לי?", "acceptedAnswer": { "@type": "Answer", "text": "כן, בדיוק בשבילכם. לא צריך לדעת כלום מראש. מתקדמים לאט, בקצב שלכם, ואני חוזרת על דברים כמה פעמים שצריך." } },
           { "@type": "Question", "name": "ומה אם אקלקל משהו באתר?", "acceptedAnswer": { "@type": "Answer", "text": "אני מלמדת אתכם לשנות רק את מה שבטוח לשנות – טקסטים, תמונות, מחירים. וחשוב לדעת: כמעט כל טעות אפשר לתקן." } },
           { "@type": "Question", "name": "יש לי כבר אתר. אפשר לעבוד עליו?", "acceptedAnswer": { "@type": "Answer", "text": "בטח. נסתכל עליו יחד בשיחת ההיכרות ונחליט אם לשפר את הקיים או להתחיל מחדש." } },
@@ -498,6 +501,12 @@
             <li class="flex items-start gap-4"><span class="text-olive font-bold text-2xl leading-none mt-1">✓</span><span>הביטחון לשנות דברים באתר בעצמכם</span></li>
             <li class="flex items-start gap-4"><span class="text-olive font-bold text-2xl leading-none mt-1">✓</span><span>תשלום אחד בלבד – בלי תשלום חודשי אליי</span></li>
           </ul>
+          <div class="reveal mt-5 bg-olive text-cream rounded-3xl px-7 py-5 shadow-soft flex items-center justify-between gap-4">
+            <span class="text-lg sm:text-xl">המחיר</span>
+            <span class="font-heading font-black text-2xl sm:text-3xl text-white">החל מ־1,500 ₪</span>
+          </div>
+          <ul class="hidden">
+          </ul>
         </div>
         <div>
           <h2 class="reveal font-heading font-extrabold text-3xl sm:text-4xl text-ink mb-8 text-center lg:text-right">מילים שאולי תשמעו</h2>
@@ -538,7 +547,7 @@
                 שאלה קצרה בוואטסאפ
               </a>
             </div>
-            <p class="text-base text-ink-muted mt-5" id="offer-left">נשארו עוד 3 מקומות</p>
+            <p class="text-base text-ink-muted mt-5"><span class="font-bold text-ink">מחיר רגיל: החל מ־1,500 ₪</span> · <span id="offer-left">נשארו עוד 3 מקומות</span></p>
           </div>
         </div>
       </div>
@@ -549,6 +558,13 @@
       <div class="max-w-3xl mx-auto px-4 sm:px-6">
         <h2 class="reveal font-heading font-extrabold text-3xl sm:text-4xl text-ink text-center mb-10">שאלות שאנשים שואלים אותי</h2>
         <div class="space-y-4 reveal">
+          <div class="faq-item bg-cream border border-sand rounded-2xl shadow-card overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-5 text-right flex items-center justify-between gap-4 hover:bg-sand/50 transition-colors">
+              <span class="font-heading font-bold text-lg sm:text-xl text-ink">כמה זה עולה?</span>
+              <span class="faq-icon w-10 h-10 rounded-full bg-olive-light text-olive flex items-center justify-center shrink-0 transition-all duration-300 font-bold text-2xl">+</span>
+            </button>
+            <div class="faq-answer px-6"><p class="pb-6 text-lg text-ink-muted">החל מ־1,500 ₪, בתשלום אחד – כולל הבנייה וההדרכה. המחיר המדויק תלוי במה שהאתר צריך (כמה עמודים, האם לקבל תשלומים ועוד), ואתם יודעים אותו מראש, לפני שמתחילים. אין תשלום חודשי אליי.</p></div>
+          </div>
           <div class="faq-item bg-cream border border-sand rounded-2xl shadow-card overflow-hidden">
             <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-5 text-right flex items-center justify-between gap-4 hover:bg-sand/50 transition-colors">
               <span class="font-heading font-bold text-lg sm:text-xl text-ink">מחשבים זה ממש לא הצד החזק שלי. זה באמת מתאים לי?</span>
