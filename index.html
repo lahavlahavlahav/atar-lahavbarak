@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>בונים אתר יחד | אתר לעסק, בלי פחד מטכנולוגיה</title>
+  <meta name="description" content="נבנה יחד אתר לעסק שלך, בסבלנות ובשפה פשוטה. תלמדו לעדכן אותו לבד. תשלום אחד, בלי תשלום חודשי. שיחת היכרות של 30 דקות בחינם." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Heebo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FBF9F5',
+            sand: '#F4EFE6',
+            olive: { DEFAULT: '#4A5D4E', dark: '#33413A', light: '#E6ECE7' },
+            terracotta: { DEFAULT: '#C08A5D', light: '#F3EAE2' },
+            orange: { DEFAULT: '#D2691E', dark: '#B4551A' },
+            ink: { DEFAULT: '#1F2420', muted: '#454D47' }
+          },
+          fontFamily: { sans: ['Assistant', 'sans-serif'], display: ['Heebo', 'sans-serif'] },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(36, 41, 37, 0.12)',
+            card: '0 4px 20px -2px rgba(74, 93, 78, 0.10)',
+            float: '0 30px 60px -20px rgba(31, 36, 32, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { font-size: 18px; }
+    body { background-color: #FBF9F5; color: #1F2420; font-family: 'Assistant', sans-serif; overflow-x: hidden; line-height: 1.7; }
+    h1, h2, h3, .font-heading { font-family: 'Heebo', sans-serif; line-height: 1.25; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #C08A5D; outline-offset: 3px; }
+
+    /* ---------- רקע חי בפתיחה ---------- */
+    .blob { position: absolute; border-radius: 9999px; filter: blur(60px); opacity: .55; animation: drift 18s ease-in-out infinite alternate; pointer-events: none; }
+    .blob.b1 { width: 420px; height: 420px; background: #E6ECE7; top: -80px; right: -120px; }
+    .blob.b2 { width: 360px; height: 360px; background: #F3DCC6; bottom: -120px; left: 10%; animation-delay: -6s; }
+    .blob.b3 { width: 260px; height: 260px; background: #DDE6DF; top: 40%; left: -80px; animation-delay: -12s; }
+    @keyframes drift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(40px,-30px) scale(1.12); } }
+
+    /* ---------- קו מכחול מתחת למילים ---------- */
+    .brush { position: relative; white-space: nowrap; }
+    .brush svg { position: absolute; left: 0; right: 0; bottom: -0.2em; width: 100%; height: .45em; overflow: visible; }
+    .brush path { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.2s .9s ease-out forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    /* ---------- כניסה מדורגת של כותרת ---------- */
+    .rise { opacity: 0; transform: translateY(24px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    /* ---------- כפתור עם ברק ---------- */
+    .shine { position: relative; overflow: hidden; isolation: isolate; }
+    .shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(120%); animation: shine 3.8s 2s ease-in-out infinite; z-index: -1; }
+    @keyframes shine { 0%, 60% { transform: translateX(120%); } 100% { transform: translateX(-120%); } }
+    .pulse-ring { position: absolute; inset: -6px; border-radius: 1.25rem; border: 2px solid rgba(210,105,30,.5); animation: ring 2.6s ease-out infinite; pointer-events: none; }
+    @keyframes ring { 0% { opacity: .9; transform: scale(.96); } 100% { opacity: 0; transform: scale(1.08); } }
+
+    /* ---------- גלגלת אתרים ---------- */
+    .reel { height: 600px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); }
+    .track { display: flex; flex-direction: column; gap: 22px; animation: up 38s linear infinite; }
+    .track.down { animation-name: down; animation-duration: 44s; }
+    .reel:hover .track { animation-play-state: paused; }
+    @keyframes up { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 11px)); } }
+    @keyframes down { from { transform: translateY(calc(-50% - 11px)); } to { transform: translateY(0); } }
+
+    .browser { background: #fff; border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(31,36,32,.35); overflow: hidden; border: 1px solid rgba(31,36,32,.08); }
+    .browser .bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: #F4EFE6; direction: ltr; }
+    .browser .bar i { width: 8px; height: 8px; border-radius: 99px; display: block; }
+    .browser .bar span { flex: 1; margin-left: 8px; background: #fff; border-radius: 6px; font: 600 10px/18px 'Assistant', sans-serif; color: #6b736d; padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .browser .view { height: 230px; overflow: hidden; position: relative; }
+    .browser .view img { width: 100%; display: block; }
+    .view img.fit { height: 100%; object-fit: cover; object-position: top; }
+    .browser .view img.scrolls { animation: peek 14s ease-in-out infinite alternate; }
+    @keyframes peek { 0%, 12% { transform: translateY(0); } 88%, 100% { transform: translateY(calc(-100% + 230px)); } }
+
+    .phone { width: 70%; margin: 0 auto; background: #1F2420; border-radius: 30px; padding: 9px; box-shadow: 0 18px 40px -18px rgba(31,36,32,.5); }
+    .phone .screen { border-radius: 22px; overflow: hidden; aspect-ratio: 9 / 19.5; position: relative; background: #fff; }
+    .phone .screen img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; animation: peekPhone 10s ease-in-out infinite alternate; }
+    @keyframes peekPhone { 0%, 15% { object-position: 50% 0%; } 85%, 100% { object-position: 50% 100%; } }
+    .phone::before { content: ""; display: block; width: 34%; height: 5px; margin: 2px auto 7px; border-radius: 9px; background: #3a403b; }
+
+    /* ---------- תיק עבודות: גלילה בריחוף ---------- */
+    .folio .view { height: 300px; overflow: hidden; }
+    .folio .view img { width: 100%; display: block; transition: transform 5s ease-in-out; }
+    .folio:hover .view img, .folio:focus-within .view img { transform: translateY(calc(-100% + 300px)); }
+    @media (hover: none) { .folio .view img.tall { animation: peekFolio 12s ease-in-out infinite alternate; } }
+    @keyframes peekFolio { 0%, 15% { transform: translateY(0); } 85%, 100% { transform: translateY(calc(-100% + 300px)); } }
+
+    /* ---------- הופעה בגלילה ---------- */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal.d1 { transition-delay: .1s; } .reveal.d2 { transition-delay: .2s; } .reveal.d3 { transition-delay: .3s; }
+
+    .lift { transition: transform .35s ease, box-shadow .35s ease; }
+    .lift:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 24px 40px -18px rgba(31,36,32,.25); }
+
+    /* ---------- קו התקדמות בשלבים ---------- */
+    .steps-line { position: absolute; top: 24px; bottom: 24px; right: 23px; width: 3px; background: #E2DACB; border-radius: 3px; }
+    .steps-line > div { width: 100%; height: 0; background: linear-gradient(#4A5D4E, #C08A5D); border-radius: 3px; transition: height .2s linear; }
+
+    /* ---------- הדגמת עריכה ---------- */
+    .caret { display: inline-block; width: 2px; height: 1.1em; background: #C08A5D; vertical-align: -0.15em; margin-inline-start: 2px; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .sel { background: rgba(192,138,93,.28); border-radius: 4px; }
+    .saved { opacity: 0; transform: translateY(6px); transition: all .4s ease; }
+    .saved.on { opacity: 1; transform: none; }
+    .flash { animation: flash 1.2s ease; }
+    @keyframes flash { 0% { background: #FFF3C4; } 100% { background: transparent; } }
+
+    /* ---------- FAQ ---------- */
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-item.open .faq-answer { max-height: 400px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: #4A5D4E; color: #fff; }
+
+    @media (max-width: 1023px) {
+      .reel { height: 440px; }
+      .browser .view { height: 180px; }
+      @keyframes peek { 0%, 12% { transform: translateY(0); } 88%, 100% { transform: translateY(calc(-100% + 180px)); } }
+      
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .rise, .reveal { opacity: 1 !important; transform: none !important; }
+      .brush path { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ===== כותרת עליונה ===== -->
+  <header id="topbar" class="sticky top-0 z-40 bg-cream/80 backdrop-blur-md border-b border-transparent transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-10 h-10 rounded-xl bg-olive text-cream flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+        </span>
+        <span class="font-heading font-bold text-xl text-ink">בונים אתר יחד</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-lg text-ink-muted" aria-label="ניווט">
+        <a href="#work" class="hover:text-olive transition-colors">אתרים שבניתי</a>
+        <a href="#process" class="hover:text-olive transition-colors">איך זה עובד</a>
+        <a href="#about" class="hover:text-olive transition-colors">מי אני</a>
+        <a href="#faq" class="hover:text-olive transition-colors">שאלות</a>
+      </nav>
+      <a href="https://calendly.com/lahavbarak430/30min" target="_blank" rel="noopener noreferrer" data-calendly-link
+         class="shine bg-orange hover:bg-orange-dark text-white font-heading font-bold text-base px-5 py-3 rounded-xl transition-colors">
+        שיחה בחינם
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== פתיחה ===== -->
+    <section class="relative overflow-hidden">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-16 lg:pt-14 lg:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- טקסט -->
+          <div class="lg:col-span-6 text-center lg:text-right">
+            <p class="rise inline-flex items-center gap-2 bg-white/70 border border-terracotta/30 text-ink px-5 py-2 rounded-full text-base font-semibold mb-7" style="animation-delay:.05s">
+              <span class="relative flex w-2.5 h-2.5"><span class="absolute inset-0 rounded-full bg-olive opacity-60 animate-ping"></span><span class="relative w-2.5 h-2.5 rounded-full bg-olive"></span></span>
+              לא צריך שום ידע קודם במחשבים
+            </p>
+
+            <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-[3.3rem] text-ink mb-8">
+              <span class="rise block" style="animation-delay:.15s">אתר לעסק שלכם.</span>
+              <span class="rise block text-olive mt-3" style="animation-delay:.35s"><span class="brush">בלי פחד<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 12" fill="none" stroke="#C08A5D" stroke-width="6" stroke-linecap="round"/></svg></span>,</span>
+              <span class="rise block text-olive mt-3" style="animation-delay:.5s">בלי מילים מסובכות.</span>
+            </h1>
+
+            <p class="rise text-xl sm:text-2xl text-ink-muted mb-10 max-w-xl mx-auto lg:mx-0" style="animation-delay:.55s">
+              נבנה את האתר יחד, לאט ובסבלנות. אני אסביר כל דבר בשפה פשוטה – ובסוף תדעו לעדכן אותו לבד.
+            </p>
+
+            <div class="rise flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4" style="animation-delay:.75s">
+              <a href="https://calendly.com/lahavbarak430/30min" target="_blank" rel="noopener noreferrer" data-calendly-link
+                 class="shine relative inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-orange hover:bg-orange-dark text-white font-heading font-bold text-xl sm:text-2xl sm:whitespace-nowrap px-9 py-5 rounded-2xl shadow-float transition-all hover:-translate-y-1">
+                <span class="pulse-ring"></span>
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                שיחת היכרות בחינם
+              </a>
+              <a href="#work" class="whitespace-nowrap text-lg font-heading font-bold text-ink hover:text-olive transition-colors inline-flex items-center gap-2 py-3">
+                לראות אתרים שבניתי
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+              </a>
+            </div>
+
+            <ul class="rise mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-7 gap-y-2 text-lg text-ink-muted" style="animation-delay:.9s">
+              <li class="flex items-center gap-2"><span class="text-olive font-bold text-xl">✓</span> 30 דקות</li>
+              <li class="flex items-center gap-2"><span class="text-olive font-bold text-xl">✓</span> בלי עלות</li>
+              <li class="flex items-center gap-2"><span class="text-olive font-bold text-xl">✓</span> בלי התחייבות</li>
+            </ul>
+          </div>
+
+          <!-- גלגלת אתרים חיים -->
+          <div class="lg:col-span-6 rise" style="animation-delay:.4s" aria-label="דוגמאות לאתרים שבניתי">
+            <div class="relative">
+              <div class="grid grid-cols-2 gap-5 reel" dir="ltr">
+                <div class="track">
+                  <!-- סט 1 -->
+                  <div class="browser"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>masterclass.liloubooks.com</span></div><div class="view"><img class="scrolls" src="shots/masterclass.jpg" alt="אתר הרשמה למאסטרקלאס" loading="eager" /></div></div>
+                  <div class="browser"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>mekapele.com</span></div><div class="view"><img class="fit" src="shots/mekapele.jpg" alt="מקפלה – מחולל תבניות" /></div></div>
+                  <div class="browser"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>club.liloubooks.com</span></div><div class="view"><img class="scrolls" src="shots/club.jpg" alt="מועדון לילו" /></div></div>
+                  <!-- סט 2 (כפול ללולאה) -->
+                  <div class="browser" aria-hidden="true"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>masterclass.liloubooks.com</span></div><div class="view"><img class="scrolls" src="shots/masterclass.jpg" alt="" /></div></div>
+                  <div class="browser" aria-hidden="true"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>mekapele.com</span></div><div class="view"><img class="fit" src="shots/mekapele.jpg" alt="" /></div></div>
+                  <div class="browser" aria-hidden="true"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>club.liloubooks.com</span></div><div class="view"><img class="scrolls" src="shots/club.jpg" alt="" /></div></div>
+                </div>
+
+                <div class="track down">
+                  <div class="phone"><div class="screen"><img src="shots/links.jpg" alt="דף קישורים לאינסטגרם" /></div></div>
+                  <div class="browser"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>club.liloubooks.com</span></div><div class="view"><img class="scrolls" src="shots/club.jpg" alt="" style="animation-delay:-5s" /></div></div>
+                  <div class="browser"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>mekapele.com</span></div><div class="view"><img class="fit" src="shots/mekapele.jpg" alt="" /></div></div>
+                  <div class="phone" aria-hidden="true"><div class="screen"><img src="shots/links.jpg" alt="" /></div></div>
+                  <div class="browser" aria-hidden="true"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>club.liloubooks.com</span></div><div class="view"><img class="scrolls" src="shots/club.jpg" alt="" style="animation-delay:-5s" /></div></div>
+                  <div class="browser" aria-hidden="true"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>mekapele.com</span></div><div class="view"><img class="fit" src="shots/mekapele.jpg" alt="" /></div></div>
+                </div>
+              </div>
+
+              <!-- תגית צפה -->
+              <div class="absolute -bottom-4 right-1/2 translate-x-1/2 lg:right-auto lg:translate-x-0 lg:-left-4 bg-white rounded-2xl shadow-float px-5 py-3 flex items-center gap-3 border border-sand" style="animation: drift 6s ease-in-out infinite alternate;">
+                <span class="w-10 h-10 rounded-full bg-olive-light text-olive flex items-center justify-center text-xl">✓</span>
+                <div class="text-right leading-tight">
+                  <div class="font-heading font-bold text-ink whitespace-nowrap">אתרים אמיתיים, באוויר</div>
+                  <div class="text-sm text-ink-muted">כולם נבנו בגישה הזו</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== זה בשבילכם אם ===== -->
+    <section id="who" class="py-16 sm:py-20 bg-sand/70 border-y border-sand">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="reveal font-heading font-extrabold text-3xl sm:text-4xl text-ink text-center mb-10">זה בשבילכם אם...</h2>
+        <ul class="space-y-4">
+          <li class="reveal lift bg-cream rounded-2xl p-5 sm:p-6 shadow-card flex items-start gap-4"><span class="w-9 h-9 rounded-full bg-olive text-cream flex items-center justify-center shrink-0 font-bold text-lg">✓</span><p class="text-lg sm:text-xl text-ink">מחשבים ואתרים מלחיצים אתכם, ואתם לא יודעים מאיפה להתחיל.</p></li>
+          <li class="reveal d1 lift bg-cream rounded-2xl p-5 sm:p-6 shadow-card flex items-start gap-4"><span class="w-9 h-9 rounded-full bg-olive text-cream flex items-center justify-center shrink-0 font-bold text-lg">✓</span><p class="text-lg sm:text-xl text-ink">ניסיתם פעם לבנות אתר לבד ונתקעתם, או שבכלל לא העזתם לנסות.</p></li>
+          <li class="reveal d2 lift bg-cream rounded-2xl p-5 sm:p-6 shadow-card flex items-start gap-4"><span class="w-9 h-9 rounded-full bg-olive text-cream flex items-center justify-center shrink-0 font-bold text-lg">✓</span><p class="text-lg sm:text-xl text-ink">יש לכם כבר אתר, אבל אתם מפחדים לגעת בו כדי לא לקלקל.</p></li>
+          <li class="reveal d3 lift bg-cream rounded-2xl p-5 sm:p-6 shadow-card flex items-start gap-4"><span class="w-9 h-9 rounded-full bg-olive text-cream flex items-center justify-center shrink-0 font-bold text-lg">✓</span><p class="text-lg sm:text-xl text-ink">אתם לא רוצים לשלם למישהו כל חודש, ולהתקשר אליו על כל שינוי קטן.</p></li>
+        </ul>
+        <p class="reveal text-center text-xl text-ink font-semibold mt-10">אם הנהנתם לפחות פעם אחת – הגעתם למקום הנכון.</p>
+      </div>
+    </section>
+
+    <!-- ===== תיק עבודות ===== -->
+    <section id="work" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12">
+          <p class="reveal text-base font-bold text-terracotta mb-2">תיק עבודות</p>
+          <h2 class="reveal font-heading font-extrabold text-3xl sm:text-4xl text-ink mb-3">אתרים שבניתי</h2>
+          <p class="reveal text-xl text-ink-muted">העבירו את העכבר על אתר כדי לגלול בו. לחיצה פותחת את האתר האמיתי.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <a href="https://club.liloubooks.com" target="_blank" rel="noopener noreferrer" class="reveal folio lift group block bg-white rounded-3xl overflow-hidden shadow-card border border-sand">
+            <div class="browser !rounded-none !shadow-none !border-0"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>club.liloubooks.com</span></div><div class="view"><img class="tall" src="shots/club.jpg" alt="מועדון לילו" loading="lazy" /></div></div>
+            <div class="p-6"><h3 class="font-heading font-bold text-2xl text-ink mb-1">מועדון לילו</h3><p class="text-lg text-ink-muted">אתר הצטרפות למועדון חברים, עם תשלום חודשי מסודר.</p></div>
+          </a>
+          <a href="https://masterclass.liloubooks.com" target="_blank" rel="noopener noreferrer" class="reveal d1 folio lift group block bg-white rounded-3xl overflow-hidden shadow-card border border-sand">
+            <div class="browser !rounded-none !shadow-none !border-0"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>masterclass.liloubooks.com</span></div><div class="view"><img class="tall" src="shots/masterclass.jpg" alt="מאסטרקלאס" loading="lazy" /></div></div>
+            <div class="p-6"><h3 class="font-heading font-bold text-2xl text-ink mb-1">מאסטרקלאס</h3><p class="text-lg text-ink-muted">דף הרשמה לקורס. כל נרשם מגיע ישר למייל.</p></div>
+          </a>
+          <a href="https://mekapele.com" target="_blank" rel="noopener noreferrer" class="reveal folio lift group block bg-white rounded-3xl overflow-hidden shadow-card border border-sand">
+            <div class="browser !rounded-none !shadow-none !border-0"><div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>mekapele.com</span></div><div class="view"><img class="fit" src="shots/mekapele.jpg" alt="מקפלה" loading="lazy" /></div></div>
+            <div class="p-6"><h3 class="font-heading font-bold text-2xl text-ink mb-1">מקפלה</h3><p class="text-lg text-ink-muted">כלי אונליין שמייצר תבניות – עם מנוי בתשלום.</p></div>
+          </a>
+          <a href="https://links.liloubooks.com" target="_blank" rel="noopener noreferrer" class="reveal d1 folio lift group block bg-gradient-to-br from-olive-light to-sand rounded-3xl overflow-hidden shadow-card border border-sand">
+            <div class="flex items-center justify-center py-6"><div class="phone !w-[190px]"><div class="screen"><img src="shots/links.jpg" alt="דף קישורים" loading="lazy" /></div></div></div>
+            <div class="p-6 pt-0"><h3 class="font-heading font-bold text-2xl text-ink mb-1">דף קישורים לאינסטגרם</h3><p class="text-lg text-ink-muted">דף אחד שמרכז את כל הקישורים, ומתעדכן לבד.</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== איך אני עובדת ===== -->
+    <section class="py-16 sm:py-20 bg-sand/70 border-y border-sand">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <h2 class="reveal font-heading font-extrabold text-3xl sm:text-4xl text-ink text-center mb-3">איך אני עובדת</h2>
+        <p class="reveal text-xl text-ink-muted text-center mb-12">שלושה דברים שחשוב לי שתדעו</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="reveal lift bg-cream rounded-3xl p-7 shadow-card text-center">
+            <div class="w-16 h-16 rounded-2xl bg-olive-light text-olive mx-auto flex items-center justify-center mb-5"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+            <h3 class="font-heading font-bold text-2xl text-ink mb-3">עושים את זה יחד</h3>
+            <p class="text-lg text-ink-muted">אתם לא לבד מול המסך. אני לידכם בכל שלב, ושום דבר לא קורה בלי שתבינו ותסכימו.</p>
+          </div>
+          <div class="reveal d1 lift bg-cream rounded-3xl p-7 shadow-card text-center">
+            <div class="w-16 h-16 rounded-2xl bg-terracotta-light text-terracotta mx-auto flex items-center justify-center mb-5"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></div>
+            <h3 class="font-heading font-bold text-2xl text-ink mb-3">בשפה פשוטה</h3>
+            <p class="text-lg text-ink-muted">בלי מילים מקצועיות ובלי שיפוטיות. מותר לשאול כל שאלה, גם פעמיים וגם שלוש.</p>
+          </div>
+          <div class="reveal d2 lift bg-cream rounded-3xl p-7 shadow-card text-center">
+            <div class="w-16 h-16 rounded-2xl bg-olive text-cream mx-auto flex items-center justify-center mb-5"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg></div>
+            <h3 class="font-heading font-bold text-2xl text-ink mb-3">האתר שלכם, לגמרי</h3>
+            <p class="text-lg text-ink-muted">משלמים פעם אחת. בסוף האתר רשום על שמכם, ואתם יודעים לשנות בו דברים לבד.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== מי אני ===== -->
+    <section id="about" class="py-16 sm:py-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="reveal relative bg-cream rounded-3xl p-7 sm:p-10 shadow-soft border border-sand flex flex-col sm:flex-row items-center sm:items-start gap-7 text-center sm:text-right overflow-hidden">
+          <div class="blob" style="width:220px;height:220px;background:#F3DCC6;top:-90px;left:-70px;opacity:.6"></div>
+          <div class="relative shrink-0">
+            <img src="shots/lahav.jpg" alt="להב ברק בעבודה על ספרים מפוסלים" class="w-44 h-44 sm:w-52 sm:h-52 rounded-[2rem] object-cover ring-8 ring-olive-light shadow-soft -rotate-2" />
+            <span class="absolute -bottom-3 -left-3 bg-orange text-white font-heading font-bold text-sm px-3 py-1.5 rounded-full shadow-card rotate-3">היי, אני להב 👋</span>
+          </div>
+          <div class="relative">
+            <p class="text-base font-bold text-terracotta mb-1">נעים להכיר</p>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-ink mb-4">אני להב ברק</h2>
+            <p class="text-lg sm:text-xl text-ink-muted mb-4">
+              יזמית ובעלת העסק
+              <a href="https://liloubooks.com" target="_blank" rel="noopener noreferrer" class="text-olive font-bold underline underline-offset-4 hover:text-olive-dark">Lilou Books</a>,
+              עם תואר ראשון ותואר שני בניהול טכנולוגיה ועסקים.
+            </p>
+            <p class="text-lg sm:text-xl text-ink-muted mb-6">
+              אני יודעת מה זה לנהל עסק קטן, ויודעת להסביר טכנולוגיה בלי לסבך. את האתרים של העסק שלי בניתי ואני מנהלת בעצמי – ואותו דבר אני רוצה בשבילכם.
+            </p>
+            <a href="https://liloubooks.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-sand hover:bg-terracotta-light text-ink font-heading font-bold text-lg px-6 py-3 rounded-xl transition-colors">
+              לאתר של Lilou Books
+              <svg class="w-5 h-5 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== שלבים ===== -->
+    <section id="process" class="py-16 sm:py-20 bg-sand/70 border-y border-sand">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="reveal font-heading font-extrabold text-3xl sm:text-4xl text-ink text-center mb-3">מה קורה, צעד אחרי צעד</h2>
+        <p class="reveal text-xl text-ink-muted text-center mb-12">אין הפתעות. כך זה נראה:</p>
+
+        <ol class="relative space-y-6" id="steps">
+          <div class="steps-line" aria-hidden="true"><div id="steps-fill"></div></div>
+          <li class="reveal relative flex items-start gap-5">
+            <span class="relative z-10 w-12 h-12 rounded-full bg-olive text-cream font-heading font-extrabold text-xl flex items-center justify-center shrink-0 ring-8 ring-sand">1</span>
+            <div class="lift bg-cream rounded-2xl p-6 shadow-card flex-1"><h3 class="font-heading font-bold text-xl sm:text-2xl text-ink mb-1">שיחת היכרות קצרה (בחינם)</h3><p class="text-lg text-ink-muted">מספרים לי על העסק ומה הייתם רוצים שהאתר יעשה. בלי להכין כלום מראש.</p></div>
+          </li>
+          <li class="reveal relative flex items-start gap-5">
+            <span class="relative z-10 w-12 h-12 rounded-full bg-olive text-cream font-heading font-extrabold text-xl flex items-center justify-center shrink-0 ring-8 ring-sand">2</span>
+            <div class="lift bg-cream rounded-2xl p-6 shadow-card flex-1"><h3 class="font-heading font-bold text-xl sm:text-2xl text-ink mb-1">מחליטים יחד מה צריך</h3><p class="text-lg text-ink-muted">אתר חדש או סידור של הקיים. כמה עמודים, איזה צבעים, האם לקבל תשלומים דרך האתר. המחיר ידוע מראש.</p></div>
+          </li>
+          <li class="reveal relative flex items-start gap-5">
+            <span class="relative z-10 w-12 h-12 rounded-full bg-olive text-cream font-heading font-extrabold text-xl flex items-center justify-center shrink-0 ring-8 ring-sand">3</span>
+            <div class="lift bg-cream rounded-2xl p-6 shadow-card flex-1"><h3 class="font-heading font-bold text-xl sm:text-2xl text-ink mb-1">בונים, ואתם רואים הכול</h3><p class="text-lg text-ink-muted">אני בונה ומראה לכם תוך כדי. כל דבר שנבנה – אני מסבירה מה הוא ולמה הוא שם.</p></div>
+          </li>
+          <li class="reveal relative flex items-start gap-5">
+            <span class="relative z-10 w-12 h-12 rounded-full bg-terracotta text-white font-heading font-extrabold text-xl flex items-center justify-center shrink-0 ring-8 ring-sand">4</span>
+            <div class="lift bg-cream rounded-2xl p-6 shadow-card flex-1"><h3 class="font-heading font-bold text-xl sm:text-2xl text-ink mb-1">לומדים לעדכן לבד</h3><p class="text-lg text-ink-muted">מתרגלים יחד איך משנים טקסט, מחליפים תמונה או מעדכנים מחיר – עד שזה מרגיש לכם טבעי.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== הדגמה: כמה קל לעדכן ===== -->
+    <section class="py-16 sm:py-24 overflow-hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="text-center lg:text-right">
+          <p class="reveal text-base font-bold text-terracotta mb-2">ככה זה נראה בפועל</p>
+          <h2 class="reveal font-heading font-extrabold text-3xl sm:text-4xl text-ink mb-5">לשנות מחיר באתר? <br />זה לוקח 10 שניות.</h2>
+          <p class="reveal text-xl text-ink-muted mb-6">לוחצים על הטקסט, מקלידים, שומרים. זה הכול. בסוף התהליך זה ירגיש לכם פשוט כמו לשלוח הודעה בוואטסאפ.</p>
+          <ul class="reveal space-y-2 text-lg text-ink inline-block text-right">
+            <li class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-olive-light text-olive flex items-center justify-center font-bold text-sm">1</span> לוחצים על מה שרוצים לשנות</li>
+            <li class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-olive-light text-olive flex items-center justify-center font-bold text-sm">2</span> מקלידים את החדש</li>
+            <li class="flex items-center gap-3"><span class="w-7 h-7 rounded-full bg-olive-light text-olive flex items-center justify-center font-bold text-sm">3</span> לוחצים "שמירה" – והאתר מתעדכן</li>
+          </ul>
+        </div>
+
+        <div class="reveal d1 relative">
+          <div class="absolute -inset-6 bg-gradient-to-br from-olive-light to-terracotta-light rounded-[2.5rem] rotate-2" aria-hidden="true"></div>
+          <div class="browser relative" aria-label="הדגמה של עדכון מחיר באתר">
+            <div class="bar"><i style="background:#E8A598"></i><i style="background:#EBCB8B"></i><i style="background:#A3BE8C"></i><span>www.העסק-שלכם.co.il</span></div>
+            <div class="p-7 text-right" dir="rtl">
+              <div class="h-28 rounded-2xl bg-gradient-to-l from-terracotta-light to-olive-light mb-5 flex items-center justify-center text-5xl" aria-hidden="true">🌿</div>
+              <div class="font-heading font-bold text-2xl text-ink mb-1">סדנת קרמיקה למתחילים</div>
+              <div class="text-ink-muted mb-4">שלושה מפגשים, כל החומרים כלולים</div>
+              <div class="flex items-center justify-between gap-3">
+                <div class="font-heading font-extrabold text-3xl text-olive">₪<span id="demo-price" class="px-1 rounded">320</span><span id="demo-caret" class="caret" style="visibility:hidden"></span></div>
+                <button id="demo-save" type="button" tabindex="-1" class="bg-olive text-cream font-heading font-bold px-5 py-2.5 rounded-xl transition-transform">שמירה</button>
+              </div>
+              <div id="demo-saved" class="saved mt-4 bg-olive-light text-olive font-bold rounded-xl px-4 py-2 text-center">✓ נשמר! האתר עודכן</div>
+            </div>
+            <!-- סמן עכבר -->
+            <svg id="demo-cursor" class="absolute w-7 h-7 drop-shadow transition-all duration-700 ease-in-out" style="left:80%;top:90%" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 2-3 7z" fill="#1F2420" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== מה מקבלים + מילון ===== -->
+    <section id="included" class="py-16 sm:py-20 bg-olive-light/60 border-y border-olive-light">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div>
+          <h2 class="reveal font-heading font-extrabold text-3xl sm:text-4xl text-ink mb-8 text-center lg:text-right">מה יש לכם בסוף</h2>
+          <ul class="reveal bg-cream rounded-3xl p-7 shadow-soft space-y-5 text-lg sm:text-xl text-ink">
+            <li class="flex items-start gap-4"><span class="text-olive font-bold text-2xl leading-none mt-1">✓</span><span>אתר מוכן שמציג את העסק שלכם יפה וברור</span></li>
+            <li class="flex items-start gap-4"><span class="text-olive font-bold text-2xl leading-none mt-1">✓</span><span>אפשרות שלקוחות ישלמו לכם דרך האתר (אם תרצו)</span></li>
+            <li class="flex items-start gap-4"><span class="text-olive font-bold text-2xl leading-none mt-1">✓</span><span>דרך פשוטה לראות כמה אנשים נכנסו לאתר</span></li>
+            <li class="flex items-start gap-4"><span class="text-olive font-bold text-2xl leading-none mt-1">✓</span><span>הביטחון לשנות דברים באתר בעצמכם</span></li>
+            <li class="flex items-start gap-4"><span class="text-olive font-bold text-2xl leading-none mt-1">✓</span><span>תשלום אחד בלבד – בלי תשלום חודשי אליי</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="reveal font-heading font-extrabold text-3xl sm:text-4xl text-ink mb-8 text-center lg:text-right">מילים שאולי תשמעו</h2>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="reveal lift bg-cream rounded-2xl p-5 shadow-card"><dt class="font-heading font-bold text-xl text-olive mb-1">דומיין</dt><dd class="text-lg text-ink-muted">הכתובת של האתר, כמו כתובת של חנות.</dd></div>
+            <div class="reveal d1 lift bg-cream rounded-2xl p-5 shadow-card"><dt class="font-heading font-bold text-xl text-olive mb-1">אחסון</dt><dd class="text-lg text-ink-muted">המקום שבו האתר "גר" באינטרנט.</dd></div>
+            <div class="reveal d2 lift bg-cream rounded-2xl p-5 shadow-card"><dt class="font-heading font-bold text-xl text-olive mb-1">סליקה</dt><dd class="text-lg text-ink-muted">לקוחות משלמים לכם באשראי, ישר מהאתר.</dd></div>
+            <div class="reveal d3 lift bg-cream rounded-2xl p-5 shadow-card"><dt class="font-heading font-bold text-xl text-olive mb-1">כניסות</dt><dd class="text-lg text-ink-muted">כמה אנשים ביקרו באתר. כמו לספור מי נכנס לחנות.</dd></div>
+          </dl>
+          <p class="reveal text-base text-ink-muted mt-5">דומיין, אחסון וסליקה עולים לפעמים תשלום קטן ישירות לחברה שמספקת אותם. אסביר הכול מראש, והכול יהיה רשום על שמכם.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== שאלות ===== -->
+    <section id="faq" class="py-16 sm:py-20">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <h2 class="reveal font-heading font-extrabold text-3xl sm:text-4xl text-ink text-center mb-10">שאלות שאנשים שואלים אותי</h2>
+        <div class="space-y-4 reveal">
+          <div class="faq-item bg-cream border border-sand rounded-2xl shadow-card overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-5 text-right flex items-center justify-between gap-4 hover:bg-sand/50 transition-colors">
+              <span class="font-heading font-bold text-lg sm:text-xl text-ink">מחשבים זה ממש לא הצד החזק שלי. זה באמת מתאים לי?</span>
+              <span class="faq-icon w-10 h-10 rounded-full bg-olive-light text-olive flex items-center justify-center shrink-0 transition-all duration-300 font-bold text-2xl">+</span>
+            </button>
+            <div class="faq-answer px-6"><p class="pb-6 text-lg text-ink-muted">כן, בדיוק בשבילכם. לא צריך לדעת כלום מראש. מתקדמים לאט, בקצב שלכם, ואני חוזרת על דברים כמה פעמים שצריך.</p></div>
+          </div>
+          <div class="faq-item bg-cream border border-sand rounded-2xl shadow-card overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-5 text-right flex items-center justify-between gap-4 hover:bg-sand/50 transition-colors">
+              <span class="font-heading font-bold text-lg sm:text-xl text-ink">ומה אם אקלקל משהו באתר?</span>
+              <span class="faq-icon w-10 h-10 rounded-full bg-olive-light text-olive flex items-center justify-center shrink-0 transition-all duration-300 font-bold text-2xl">+</span>
+            </button>
+            <div class="faq-answer px-6"><p class="pb-6 text-lg text-ink-muted">אני מלמדת אתכם לשנות רק את מה שבטוח לשנות – טקסטים, תמונות, מחירים. וחשוב לדעת: כמעט כל טעות אפשר לתקן.</p></div>
+          </div>
+          <div class="faq-item bg-cream border border-sand rounded-2xl shadow-card overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-5 text-right flex items-center justify-between gap-4 hover:bg-sand/50 transition-colors">
+              <span class="font-heading font-bold text-lg sm:text-xl text-ink">יש לי כבר אתר. אפשר לעבוד עליו?</span>
+              <span class="faq-icon w-10 h-10 rounded-full bg-olive-light text-olive flex items-center justify-center shrink-0 transition-all duration-300 font-bold text-2xl">+</span>
+            </button>
+            <div class="faq-answer px-6"><p class="pb-6 text-lg text-ink-muted">בטח. נסתכל עליו יחד בשיחת ההיכרות ונחליט אם לשפר את הקיים או להתחיל מחדש.</p></div>
+          </div>
+          <div class="faq-item bg-cream border border-sand rounded-2xl shadow-card overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-5 text-right flex items-center justify-between gap-4 hover:bg-sand/50 transition-colors">
+              <span class="font-heading font-bold text-lg sm:text-xl text-ink">למה תשלום אחד ולא כל חודש?</span>
+              <span class="faq-icon w-10 h-10 rounded-full bg-olive-light text-olive flex items-center justify-center shrink-0 transition-all duration-300 font-bold text-2xl">+</span>
+            </button>
+            <div class="faq-answer px-6"><p class="pb-6 text-lg text-ink-muted">כי המטרה שלי היא שתהיו עצמאיים, לא תלויים בי. משלמים פעם אחת על הבנייה וההדרכה, וממשיכים לבד.</p></div>
+          </div>
+          <div class="faq-item bg-cream border border-sand rounded-2xl shadow-card overflow-hidden">
+            <button type="button" aria-expanded="false" class="faq-toggle w-full px-6 py-5 text-right flex items-center justify-between gap-4 hover:bg-sand/50 transition-colors">
+              <span class="font-heading font-bold text-lg sm:text-xl text-ink">מה קורה בשיחת ההיכרות?</span>
+              <span class="faq-icon w-10 h-10 rounded-full bg-olive-light text-olive flex items-center justify-center shrink-0 transition-all duration-300 font-bold text-2xl">+</span>
+            </button>
+            <div class="faq-answer px-6"><p class="pb-6 text-lg text-ink-muted">סתם שיחה. אתם מספרים על העסק, אני שואלת כמה שאלות, ואומרת לכם בכנות אם ואיך אני יכולה לעזור. אין שום התחייבות.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== סיום ===== -->
+    <section id="contact" class="relative py-20 sm:py-28 bg-olive text-cream overflow-hidden">
+      <div class="blob" style="width:420px;height:420px;background:#5E7563;top:-120px;right:-100px;opacity:.7"></div>
+      <div class="blob" style="width:360px;height:360px;background:#8A6E52;bottom:-160px;left:-80px;opacity:.45;animation-delay:-8s"></div>
+      <div class="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
+        <h2 class="reveal font-heading font-black text-4xl sm:text-5xl text-white mb-6">הצעד הראשון הוא הכי קל</h2>
+        <p class="reveal text-xl sm:text-2xl text-cream/90 mb-10">בוחרים שעה שנוחה לכם, ומדברים חצי שעה.<br class="hidden sm:block" /> בלי עלות ובלי התחייבות.</p>
+        <a href="https://calendly.com/lahavbarak430/30min" target="_blank" rel="noopener noreferrer" data-calendly-link
+           class="reveal shine inline-flex items-center justify-center gap-3 w-full sm:w-auto bg-orange hover:bg-orange-dark text-white font-heading font-extrabold text-xl sm:text-2xl px-10 py-5 rounded-2xl shadow-float transition-all hover:-translate-y-1">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          לבחירת שעה לשיחה
+        </a>
+        <p class="reveal text-lg text-cream/80 mt-6">הכפתור פותח יומן. בוחרים יום ושעה, ממלאים שם וטלפון – וזהו.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-cream border-t border-sand py-8 text-base text-ink-muted text-center">
+    <span class="font-heading font-bold text-ink">בונים אתר יחד</span> · להב ברק · אתרים לעסקים, בשפה פשוטה
+  </footer>
+
+  <script>
+    // קישור הקלנדלי – משנים כאן וכל הכפתורים מתעדכנים
+    const CALENDLY_URL = "https://calendly.com/lahavbarak430/30min";
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("[data-calendly-link]").forEach((a) => a.setAttribute("href", CALENDLY_URL));
+
+      // הופעה בגלילה
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      // צל לכותרת העליונה בגלילה + קו התקדמות בשלבים
+      const bar = document.getElementById("topbar");
+      const steps = document.getElementById("steps");
+      const fill = document.getElementById("steps-fill");
+      const onScroll = () => {
+        bar.classList.toggle("shadow-soft", window.scrollY > 10);
+        bar.classList.toggle("border-sand", window.scrollY > 10);
+        const r = steps.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height));
+        fill.style.height = (p * 100) + "%";
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // שאלות נפוצות
+      const items = document.querySelectorAll(".faq-item");
+      items.forEach((item) => {
+        const btn = item.querySelector(".faq-toggle");
+        btn.addEventListener("click", () => {
+          const wasOpen = item.classList.contains("open");
+          items.forEach((o) => { o.classList.remove("open"); o.querySelector(".faq-toggle").setAttribute("aria-expanded", "false"); });
+          if (!wasOpen) { item.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+        });
+      });
+
+      // הדגמת עדכון מחיר – רצה בלולאה כשהיא על המסך
+      const price = document.getElementById("demo-price");
+      const caret = document.getElementById("demo-caret");
+      const save = document.getElementById("demo-save");
+      const saved = document.getElementById("demo-saved");
+      const cursor = document.getElementById("demo-cursor");
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const prices = [["320", "290"], ["290", "350"], ["350", "320"]];
+      let running = false, round = 0;
+
+      async function demo() {
+        if (running || reduced) return; running = true;
+        while (demoVisible) {
+          const [from, to] = prices[round++ % prices.length];
+          price.textContent = from;
+          cursor.style.left = "22%"; cursor.style.top = "74%";
+          await wait(900);
+          price.classList.add("sel"); caret.style.visibility = "visible";
+          await wait(700);
+          price.classList.remove("sel"); price.textContent = "";
+          for (const ch of to) { await wait(260); price.textContent += ch; }
+          await wait(500); caret.style.visibility = "hidden";
+          cursor.style.left = "80%"; cursor.style.top = "74%";
+          await wait(800);
+          save.style.transform = "scale(.92)"; await wait(150); save.style.transform = "";
+          price.classList.add("flash"); saved.classList.add("on");
+          await wait(2000);
+          saved.classList.remove("on"); price.classList.remove("flash");
+          cursor.style.left = "80%"; cursor.style.top = "90%";
+          await wait(1200);
+        }
+        running = false;
+      }
+      let demoVisible = false;
+      new IntersectionObserver(([e]) => { demoVisible = e.isIntersecting; if (demoVisible) demo(); }, { threshold: 0.4 })
+        .observe(document.getElementById("demo-save").closest(".browser"));
+    });
+  </script>
+</body>
+</html>
